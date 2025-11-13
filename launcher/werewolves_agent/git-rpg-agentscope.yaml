@@ -13,22 +13,22 @@ astune:
 
   rollout:
     agentscope_learn_protocol: tutorial.werewolves.start->ExampleWerewolves # ✨✨✨✨ 编写并选择Agent
-    num_repeat: 1
+    num_repeat: 6
+
   debug:
     debug_max_parallel: 1
     debug_first_n_tasks: 1
-
 
   data:
     max_prompt_length: 15000
     max_response_length: 3000
     train_batch_size: 32
 
-# trinity:
-#   algorithm:
-#     repeat_times: 6
-#   buffer:
-#     train_batch_size: 42
+trinity:
+  algorithm:
+    repeat_times: 6
+  buffer:
+    train_batch_size: 42
 
 # ------------------ 不需要修改 ------------------
 hydra:
