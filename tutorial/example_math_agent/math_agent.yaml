@@ -49,9 +49,7 @@ astuner:
     total_epochs: 100
     logger: swanlab
 
-trinity:
-  trainer:
-    max_token_len_per_gpu: 10000
+
 
 
 
