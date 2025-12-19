@@ -1,10 +1,6 @@
 # ------------------ main configuration ------------------
 astuner:
   project_name: "example_countdown"
-  experiment_name: "example_countdown_test"
-  experiment_dir: "auto"  # {exp-dir}/{experiment_name}
-  backbone: verl # `debug` or `trinity` or `verl`
-
 
   model:
     # ✨✨✨✨ which model should be trained
@@ -147,6 +143,7 @@ astuner:
   # DO NOT EDIT, FOR ROBOT TESTING PURPOSE ONLY. NOT FOR HUMAN.
   execute_test: False        # DO NOT EDIT, FOR ROBOT TESTING PURPOSE ONLY. NOT FOR HUMAN.
   execute_testing_lambda: "" # DO NOT EDIT, FOR ROBOT TESTING PURPOSE ONLY. NOT FOR HUMAN.
+
 
 # ------------------ 不需要修改 ------------------
 hydra:
