@@ -1,9 +1,12 @@
 # ------------------ 主要配置 ------------------
-astune:
-  project_name: astune_finprompt
+ajet:
+  project_name: ajet_finworld
   experiment_name: "{{SUFFIX}}"
-  judge_llm: {{JUDGE_LLM}}
-  judge_concurrency: {{JUDGE_CONCURRENCY}}
+  # Judge 配置（嵌套结构，对应 self.config.ajet.judge.*）
+  judge:
+    openjudge_llm: {{OPENJUDGE_LLM}}     # OpenJudge 模型
+    rm_llm: {{RM_LLM}}                   # RM Gallery 模型
+    concurrency: {{JUDGE_CONCURRENCY}}   # Judge 并发数
   # OpenJudge 权重配置
   report_resolution_weight: {{REPORT_RESOLUTION_WEIGHT}}         # 报告质量评估
   trajectory_faithfulness_weight: {{TRAJECTORY_FAITHFULNESS_WEIGHT}}   # 事实准确性评估
@@ -11,7 +14,7 @@ astune:
   rm_weight: {{RM_WEIGHT}}                                       # RM Gallery 权重
   task_judge:
     # 使用本地 FinWorldJudge 进行评估（解耦远程 env_service）
-    judge_protocol: tutorial.example_finworld.finworld_judge_by_openjudge->FinWorldJudgeByOpenJudge
+    judge_protocol: tutorial.example_finworld.finworld_judge->FinWorldJudgeByOpenJudge
   model:
     # ✨✨✨✨ 设置待训练的模型
     path: {{MODEL_PATH}}
@@ -39,6 +42,8 @@ astune:
     agent_madness_reward: 0.0
     multi_turn:
       max_steps: {{NUM_STEPS}}
+  interchange_server:
+    interchange_method: 'tcp' # options: 'tcp' (multi-nodes) or  'ipc' (1 node)
   debug:
     debug_max_parallel: 64  # 增加并行任务数，充分利用GPU
     debug_first_n_tasks: 100  # 增加处理的任务数
@@ -56,7 +61,7 @@ astune:
       training_split: train
       validation_split: val
 trainer:
-  default_local_dir: "/mnt/data/taoshuchang.tsc/deepresearch/astune/checkpoints/example_finworld//{{PREFIX}}/{{SUFFIX}}"
+  default_local_dir: "/mnt/data/taoshuchang.tsc/deepresearch/ajet/checkpoints/example_finworld//{{PREFIX}}/{{SUFFIX}}"
   # resume_mode: disable  # 禁用自动恢复，从头开始训练 
 actor_rollout_ref:
   rollout:
@@ -65,15 +70,13 @@ actor_rollout_ref:
 # ------------------ 不需要修改 ------------------
 hydra:
   searchpath:
-    - file://astune/default_config
-    - file://astune/default_config/verl         # verl only
-    - file://external/verl/verl/trainer/config  # verl only
-    - file://astune/default_config/trinity      # trinity only
+    - file://ajet/default_config
+    - file://ajet/default_config/verl         # verl only
+    - file://ajet/default_config/trinity      # trinity only
 
 # ------------------ 不需要修改 ------------------
 defaults:
-  - ppo_trainer # verl inherit 1/2
-  - verl_default # verl inherit 2/2
+  - verl_default # verl inherit 1/1
   - trinity_default # trinity inherit 1/1
-  - astune_default
+  - ajet_default
   - _self_
