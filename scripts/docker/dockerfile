@@ -8,7 +8,8 @@ FROM nvcr.io/nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04
 
 WORKDIR /workspace
 
-RUN chmod 1777 /tmp && apt update && apt install -y \
+RUN chmod 1777 /tmp && apt update
+RUN apt install -y \
     build-essential \
     curl git wget vim tmux net-tools \
     python3 python3-pip python3-dev python3-venv python3-packaging \
@@ -24,17 +25,29 @@ RUN chmod 1777 /tmp && apt update && apt install -y \
 # set uv virtual environment path to a outside-of-workspace dir
 ENV VIRTUAL_ENV=/opt/venv
 
-# copy the Agentscope-Tuner dir into the workspace
-COPY . .
+# copy the AgentJets dir into the workspace
+COPY pyproject.toml pyproject.toml
 
 # Install uv
 RUN pip install uv
 
 # use uv to create a virtual environment and install dependencies
-RUN uv venv /opt/venv --python=3.10 && \
-    . /opt/venv/bin/activate && \
-    uv pip install -e .[verl] && \
-    uv pip install flash_attn==2.8.1 --no-deps --no-cache-dir --no-build-isolation
+RUN uv venv /opt/venv --python=3.10
+
+ENV UV_HTTP_TIMEOUT=9999
+
+
+# RUN . /opt/venv/bin/activate && uv pip install -e .[verl] -i https://mirrors.aliyun.com/pypi/simple/
+# RUN . /opt/venv/bin/activate && uv pip install flash_attn==2.8.3 --no-deps --no-cache-dir --no-build-isolation
+
+# for ZH users
+RUN . /opt/venv/bin/activate && uv pip install -e .[verl] -i https://mirrors.aliyun.com/pypi/simple/
+COPY flash_attn-2.8.3+cu12torch2.7cxx11abiTRUE-cp310-cp310-linux_x86_64.whl flash_attn-2.8.3+cu12torch2.7cxx11abiTRUE-cp310-cp310-linux_x86_64.whl
+RUN . /opt/venv/bin/activate && uv pip install flash_attn-2.8.3+cu12torch2.7cxx11abiTRUE-cp310-cp310-linux_x86_64.whl
+
+
+# cache friendly layer for code changes
+COPY . .
 
 # set entrypoint to activate the virtual environment
 ENTRYPOINT ["/bin/bash", "-c", "source /opt/venv/bin/activate && exec \"$@\"", "--"]
