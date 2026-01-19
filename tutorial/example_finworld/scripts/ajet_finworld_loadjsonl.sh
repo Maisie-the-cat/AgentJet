@@ -3,12 +3,20 @@ set -e
 #===============================================================================
 # 配置区域 - 用户只需修改这里
 #===============================================================================
-SUFFIX="ajet_finworld_loadjsonl"     # 实验后缀，影响所有日志和实验名称
+SUFFIX="ajet_finworld_loadjsonl_7b"     # 实验后缀，影响所有日志和实验名称
 PREFIX="open"                        # 实验前缀，影响日志和实验所在文件夹
 
 # 新增：模型与模板配置
 MODEL_PATH="/mnt/data_cpfs/taoshuchang.tsc/models/Qwen3-30B-A3B-Instruct-2507"
-CONFIG_TEMPLATE="tutorial/example_finworld/yaml_template/finworld_jsonl_template.yaml"
+CONFIG_TEMPLATE="tutorial/example_finworld/yaml_template/finworld_template.yaml"
+
+# 新增：数据文件路径配置
+TRAIN_DATA_PATH="/mnt/data_cpfs/taoshuchang.tsc/deepresearch/AgentJet/tutorial/example_finworld/data/train_cc423_11171143_tasks.json"
+VAL_DATA_PATH="/mnt/data_cpfs/taoshuchang.tsc/deepresearch/AgentJet/tutorial/example_finworld/data/val_30_tasks.json"
+
+# 新增：Reference Answer 文件路径配置（RM Gallery 需要）
+TRAIN_REF_ANS_PATH="/mnt/data_cpfs/taoshuchang.tsc/deepresearch/AgentJet/tutorial/example_finworld/data/Reference_ans_DR_11171143_cc.json"
+VAL_REF_ANS_PATH="/mnt/data_cpfs/taoshuchang.tsc/deepresearch/AgentJet/tutorial/example_finworld/data/Reference_ans_val.json"
 
 # 新增：Judge 模型配置
 OPENJUDGE_LLM='qwen-flash'        # OpenJudge 评分模型
@@ -185,6 +193,10 @@ if [[ $HOSTNAME == *"-master-"* ]]; then
         -e "s|{{NUM_REPEAT}}|${NUM_REPEAT}|g" \
         -e "s|{{NUM_STEPS}}|${NUM_STEPS}|g" \
         -e "s|{{TRAIN_BATCH_SIZE}}|${TRAIN_BATCH_SIZE}|g" \
+        -e "s|{{TRAIN_DATA_PATH}}|${TRAIN_DATA_PATH}|g" \
+        -e "s|{{VAL_DATA_PATH}}|${VAL_DATA_PATH}|g" \
+        -e "s|{{TRAIN_REF_ANS_PATH}}|${TRAIN_REF_ANS_PATH}|g" \
+        -e "s|{{VAL_REF_ANS_PATH}}|${VAL_REF_ANS_PATH}|g" \
         ${AJET_ROOT}/${CONFIG_TEMPLATE} > ${CONFIG_FILE}
     
     print_green "配置文件已生成: ${CONFIG_FILE}"
