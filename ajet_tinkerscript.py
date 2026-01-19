@@ -73,7 +73,7 @@ def execute_agent(task, api_baseurl_key: OpenaiBaseUrlAndApiKey):
     # Use raw http requests (non-streaming) to get response
     response = requests.post( f"{base_url}/chat/completions", json = { "model": "fill_whatever_model", "messages": messages, },
                                headers = { "Authorization": f"Bearer {api_key}" } )
-    print(response.json())
+    # print(response.json())
     final_answer = response.json()['choices'][0]['message']['content']
     # Compute reward
     reference_answer = reference_answer.split("####")[-1].strip()
