@@ -45,7 +45,7 @@ def main():
 
     # Hand shake with remote tinkerscript server
     tinkerscript_remote = TinkerScriptClient(REMOTE_TINKERJET_URL)
-    tinkerscript_remote.stop_engine()
+    # tinkerscript_remote.stop_engine()
     tinkerscript_remote.auto_sync_train_config_and_start_engine(
         AgentJetJob(
             algorithm="grpo",
